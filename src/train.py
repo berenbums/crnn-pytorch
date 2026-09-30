@@ -176,6 +176,13 @@ def main():
 
         print('train_loss: ', tot_train_loss / tot_train_count)
 
+    # The last iteration rarely falls on a save interval; evaluate and save the final weights unless just done.
+    if (i - 1) % save_interval != 0:
+        evaluation = evaluate(crnn, valid_loader, criterion, decode_method=config['decode_method'],
+                              beam_size=config['beam_size'])
+        print('final valid_evaluation: ' + format_evaluation(evaluation))
+        save_checkpoint(crnn, optimizer, scheduler, scaler, i - 1, epochs, evaluation)
+
 
 if __name__ == '__main__':
     main()
