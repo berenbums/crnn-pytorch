@@ -45,9 +45,9 @@ train_config = {
     'cache_dir': '/content/crnn-pytorch/data/',
     # bfloat16 on L4/A100, float16 with loss scaling on T4; set to False to train in float32.
     'mixed_precision': True,
-    'reload_checkpoint': '/content/drive/MyDrive/Colab Notebooks/output/crnn_032000_loss1.16624_cer0.07435_acc0.82987.pt',
+    'reload_checkpoint': None,
     # Optional 'crnn_train_state.pt' written next to the checkpoints to resume optimizer state and iteration counter.
-    'reload_train_state': '/content/drive/MyDrive/Colab Notebooks/output/crnn_train_state.pt',
+    'reload_train_state': None,
     'decode_method': 'greedy',
     'beam_size': 10,
     'checkpoints_dir': '/content/drive/MyDrive/Colab Notebooks/output/'
