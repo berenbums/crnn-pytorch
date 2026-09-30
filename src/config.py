@@ -34,7 +34,7 @@ train_config = {
         'offset_probability': 0.5,     # random horizontal placement on the canvas instead of left-aligned
     },
     # Sampling weights: crops of under-represented collections and labels with rare characters are drawn more often.
-    'collection_weights': {'othr': 2.0, 'my': 1.5, 'ajcc': 1.0, 'hcs': 1.0},
+    'collection_weights': {'othr': 2.0, 'my': 1.5, 'cstr': 1.5, 'ajcc': 1.0, 'hcs': 1.0},
     'rare_char_threshold': 2000,
     'rare_char_weight': 3.0,
     'show_interval': 2000,
