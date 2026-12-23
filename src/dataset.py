@@ -45,7 +45,9 @@ def load_source_array(path):
 
 
 class CssDataset(Dataset):
-    CHARS = ' 0123456789abcdefghPNBRQKSLTDCAFHZJVGWŞOnqrEix+-=()/!?#.:'
+    # New characters go at the end, so the labels of the existing characters stay the same. The inference copy of this
+    # list (layers/shared-functions/css_crnn.py) must change together with the deployment of a model trained on it.
+    CHARS = ' 0123456789abcdefghPNBRQKSLTDCAFHZJVGWŞOnqrEix+-=()/!?#.:\''
     CHAR2LABEL = {char: i + 1 for i, char in enumerate(CHARS)}
     LABEL2CHAR = {label: char for char, label in CHAR2LABEL.items()}
 
